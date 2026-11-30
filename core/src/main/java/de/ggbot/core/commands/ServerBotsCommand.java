@@ -23,7 +23,8 @@ public class ServerBotsCommand extends Command {
   @Override
   public boolean execute(String prefix, String[] arguments) {
     if (!addon.getVersioningHandler().isFeatureEnabled("de.ggbot.addon.serverbots")) {
-      return false;
+      addon.displayMessage(Component.translatable("ggbot.serverbots.disabled"));
+      return true;
     }
     if (Laby.labyAPI().serverController().getCurrentServerData() == null) {
       addon.displayMessage(Component.translatable("ggbot.serverbots.notConnected"));

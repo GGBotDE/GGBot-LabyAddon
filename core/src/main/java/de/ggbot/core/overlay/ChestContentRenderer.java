@@ -134,7 +134,7 @@ public class ChestContentRenderer {
         stack.push();
         stack.translate(x, y - 1, 0F);
         stack.scale(10F / 16F, 10F / 16F, 1F);
-        Laby.labyAPI().minecraft().itemStackRenderer().renderItemStack(stack, icon.stack(), 0, 0);
+        Laby.labyAPI().minecraft().itemStackRenderer().renderItemStack(stack, icon.stack(), 0, 0, true);
         stack.pop();
       }
       drawText(stack, lookLines.get(i), x + 12, y);

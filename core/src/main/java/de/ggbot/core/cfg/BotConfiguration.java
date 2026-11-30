@@ -110,21 +110,21 @@ public class BotConfiguration extends AddonConfig {
     if (!this.addon.getVersioningHandler().isFeatureEnabled("de.ggbot.addon.configuration.action.stopbot")) return;
     addon.checkAuth();
     if (GGBot.isAuthenticated()) {
-      if (BotRequests.isOnlineCached(addon)) {
-        BotRequests.updateBotListAsync(addon, () -> {
-          try { BotRequests.stopBot(addon); }
-          catch (Exception e) {
-            addon.logger().error("Failed to stop bot: " + e.getMessage());
-            addon.getVersioningHandler().reportError(e);
-          }
-        });
-      } else {
-        Builder builder = Notification.builder()
-            .title(Component.translatable("ggbot.toasts.status.info", NamedTextColor.GREEN))
-            .text(Component.translatable("ggbot.messages.command.stop.error.offline"))
-            .type(Type.SYSTEM);
-        Laby.labyAPI().notificationController().push(builder.build());
-      }
+      BotRequests.updateBotListAsync(addon, () -> {
+        if (!BotRequests.isOnlineCached(addon)) {
+          Builder builder = Notification.builder()
+              .title(Component.translatable("ggbot.toasts.status.info", NamedTextColor.GREEN))
+              .text(Component.translatable("ggbot.messages.command.stop.error.offline"))
+              .type(Type.SYSTEM);
+          Laby.labyAPI().notificationController().push(builder.build());
+          return;
+        }
+        try { BotRequests.stopBot(addon); }
+        catch (Exception e) {
+          addon.logger().error("Failed to stop bot: " + e.getMessage());
+          addon.getVersioningHandler().reportError(e);
+        }
+      });
     }
   }
 

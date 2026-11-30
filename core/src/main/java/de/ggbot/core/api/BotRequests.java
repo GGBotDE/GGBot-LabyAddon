@@ -75,7 +75,7 @@ import static net.labymod.api.client.component.format.NamedTextColor.GRAY;
 public class BotRequests {
 
   /** Cached list of bots last fetched from the API. */
-  private static List<Bot> cachedBots = new ArrayList<>();
+  private static volatile List<Bot> cachedBots = new ArrayList<>();
 
   /** Tracks log entry IDs already displayed to prevent duplicate messages. */
   public static final Set<String> sentLogIds = new HashSet<>();
@@ -163,6 +163,7 @@ public class BotRequests {
         if (addon.getVersioningHandler().isFeatureEnabled("de.ggbot.addon.api.updatebotlist")) {
           cachedBots = new ArrayList<>(new BotsApi(
               createApiClient(addon, "de.ggbot.addon.api.updatebotlist")).getAllBots(null));
+          de.ggbot.core.cbx.CbxManager.get().onBotStatusRefresh();
         }
       } catch (ApiException e) {
         addon.logger().error("Failed to refresh bot list: " + e.getMessage());

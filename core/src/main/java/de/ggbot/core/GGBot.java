@@ -25,7 +25,6 @@ import de.ggbot.core.widget.info.StatusWidget;
 import de.ggbot.core.widget.ticket.TicketAmountWidget;
 import de.ggbot.core.widget.ticket.TicketClosedAmountWidget;
 import de.ggbot.core.widget.ticket.TicketOpenAmountWidget;
-import de.ggbot.sdk.core.ApiException;
 import net.labymod.api.Laby;
 import net.labymod.api.addon.LabyAddon;
 import net.labymod.api.client.entity.player.tag.PositionType;
@@ -33,7 +32,7 @@ import net.labymod.api.client.entity.player.tag.TagRegistry;
 import net.labymod.api.client.gui.hud.binding.category.HudWidgetCategory;
 import net.labymod.api.models.addon.annotation.AddonMain;
 
-import static de.ggbot.core.api.BotRequests.updateBotList;
+import static de.ggbot.core.api.BotRequests.updateBotListAsync;
 
 @AddonMain
 public class GGBot extends LabyAddon<BotConfiguration> {
@@ -70,12 +69,7 @@ public class GGBot extends LabyAddon<BotConfiguration> {
     configuration().init(this);
     versioningHandler = new VersioningHandler(this);
     this.registerSettingCategory();
-    try {
-      checkAuth();
-    } catch (ApiException e) {
-      this.logger().error("Failed to check authentication status: " + e.getMessage());
-      versioningHandler.reportError(e);
-    }
+    checkAuth();
     registerListeners();
     registerWidgetCategories();
     registerWidgets();
@@ -106,10 +100,8 @@ public class GGBot extends LabyAddon<BotConfiguration> {
    *   <li>Expired &rarr; {@code authenticated = false}, {@code tokenExpired = true}.</li>
    *   <li>Valid &rarr; {@code authenticated = true}, bot list refreshed.</li>
    * </ol>
-   *
-   * @throws ApiException if the bot-list refresh fails
    */
-  public void checkAuth() throws ApiException {
+  public void checkAuth() {
     String token = configuration().token.get();
     if (token.isEmpty()) {
       authenticated = false;
@@ -122,7 +114,7 @@ public class GGBot extends LabyAddon<BotConfiguration> {
       tokenExpired = true;
     } else {
       authenticated = true;
-      updateBotList(this);
+      updateBotListAsync(this, null);
     }
   }
 
@@ -339,7 +331,7 @@ public class GGBot extends LabyAddon<BotConfiguration> {
    */
   private void registerNameTags() {
     if (!versioningHandler.isFeatureEnabled("de.ggbot.addon.nametag")) return;
-    new TeamFetcher().fetch();
+    new TeamFetcher().fetchAsync();
 
     TagRegistry tagRegistry = this.labyAPI().tagRegistry();
     tagRegistry.registerAfter(
