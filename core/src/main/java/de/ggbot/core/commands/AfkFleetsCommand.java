@@ -38,11 +38,11 @@ public class AfkFleetsCommand extends Command {
 
   @Override
   public boolean execute(String prefix, String[] arguments) {
-    if (!addon.getVersioningHandler().isFeatureEnabled("de.ggbot.addon.afkfleets")) {
-      addon.displayMessage(Component.translatable("ggbot.afkfleets.disabled"));
+    if (isRepeat(arguments)) {
       return true;
     }
-    if (isRepeat(arguments)) {
+    if (!addon.getVersioningHandler().isFeatureEnabled("de.ggbot.addon.afkfleets")) {
+      addon.displayMessage(Component.translatable("ggbot.afkfleets.disabled"));
       return true;
     }
     if (arguments.length == 0) {

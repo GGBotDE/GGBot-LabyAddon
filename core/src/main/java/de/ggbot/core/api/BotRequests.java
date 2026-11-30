@@ -75,7 +75,7 @@ import static net.labymod.api.client.component.format.NamedTextColor.GRAY;
 public class BotRequests {
 
   /** Cached list of bots last fetched from the API. */
-  private static List<Bot> cachedBots = new ArrayList<>();
+  private static volatile List<Bot> cachedBots = new ArrayList<>();
 
   /** Tracks log entry IDs already displayed to prevent duplicate messages. */
   public static final Set<String> sentLogIds = new HashSet<>();
