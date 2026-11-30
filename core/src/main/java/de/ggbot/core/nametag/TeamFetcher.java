@@ -10,6 +10,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -63,14 +64,21 @@ public class TeamFetcher {
    * Fetches team data from the API and caches it locally.
    * On the first call, also registers the periodic auto-refresh interval.
    */
+  public void fetchAsync() {
+    scheduler.execute(this::fetch);
+  }
+
   public void fetch() {
     if (!hasFetched) scheduleNextFetch();
     hasFetched = true;
 
     try {
-      HttpClient client = HttpClient.newHttpClient();
+      HttpClient client = HttpClient.newBuilder()
+          .connectTimeout(Duration.ofSeconds(10))
+          .build();
       HttpRequest request = HttpRequest.newBuilder()
           .uri(URI.create(API_ENDPOINT))
+          .timeout(Duration.ofSeconds(15))
           .build();
 
       HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());

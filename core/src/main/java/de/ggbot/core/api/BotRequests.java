@@ -163,6 +163,7 @@ public class BotRequests {
         if (addon.getVersioningHandler().isFeatureEnabled("de.ggbot.addon.api.updatebotlist")) {
           cachedBots = new ArrayList<>(new BotsApi(
               createApiClient(addon, "de.ggbot.addon.api.updatebotlist")).getAllBots(null));
+          de.ggbot.core.cbx.CbxManager.get().onBotStatusRefresh();
         }
       } catch (ApiException e) {
         addon.logger().error("Failed to refresh bot list: " + e.getMessage());
