@@ -4,6 +4,7 @@ import java.util.zip.ZipOutputStream
 import java.io.FileOutputStream
 import groovy.json.JsonSlurper
 import groovy.json.JsonOutput
+import net.labymod.labygradle.common.internal.labymod.addon.model.AddonPermission
 
 plugins {
     id("net.labymod.labygradle")
@@ -39,6 +40,13 @@ labyMod {
         description = "A LabyMod addon for the GGBot bot hosting service. Provides various features and integrations for players using LabyMod."
         minecraftVersion = "*"
         version = rootProject.version.toString()
+        permission(
+            AddonPermission.FILE_SYSTEM,
+            AddonPermission.EXTERNAL_SERVERS_ACCESS,
+            AddonPermission.EXTERNAL_SERVERS_GET,
+            AddonPermission.CLIPBOARD,
+            AddonPermission.BACKGROUND
+        )
     }
 }
 
