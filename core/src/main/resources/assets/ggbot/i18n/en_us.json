@@ -123,6 +123,7 @@
       "close": "Close",
       "searchPlaceholder": "Search...",
       "notConnected": "You are not connected to a server.",
+      "disabled": "The server bot list is currently unavailable.",
       "filter": {
         "all": "Show: All",
         "online": "Show: Online"
@@ -638,6 +639,7 @@
       "title": "AFK Fleets",
       "loading": "Loading fleets...",
       "login": "Link your GGBot account to use AFK fleets.",
+      "disabled": "AFK fleets are currently unavailable.",
       "empty": "No AFK fleets found.",
       "noMatch": "No fleets match your search.",
       "noBots": "This fleet has no bots.",
