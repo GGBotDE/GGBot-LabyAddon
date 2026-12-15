@@ -128,14 +128,8 @@ public class ChestContentRenderer {
         } else {
           icon.icon().render(stack, x, y - 1, 10, 10);
         }
-      } else if (canvas != null) {
-        icon.submit(event.context(), x, y - 1, 10);
       } else {
-        stack.push();
-        stack.translate(x, y - 1, 0F);
-        stack.scale(10F / 16F, 10F / 16F, 1F);
-        Laby.labyAPI().minecraft().itemStackRenderer().renderItemStack(stack, icon.stack(), 0, 0, true);
-        stack.pop();
+        icon.submit(event.context(), x, y - 1, 10);
       }
       drawText(stack, lookLines.get(i), x + 12, y);
       y += 11;

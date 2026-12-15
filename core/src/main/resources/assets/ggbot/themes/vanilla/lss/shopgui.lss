@@ -12,6 +12,7 @@
 
 MainShop {
   width: 75%;
+  max-width: calc(100% - 100);
   height: 100%;
   left: 0;
   top: 0;
@@ -72,16 +73,12 @@ MainShopItems {
   alignment-x: center;
   left: 50%;
   padding: 8;
+  space-between-entries: 8;
 }
 
 MainShopItem {
-  width: calc(100% / 4 - 16);
-  height: 130;
-  margin: 4;
   background-color: #141c26;
   layout: vertical;
-  alignment-x: center;
-  alignment-y: center;
   padding: 4;
   transition: 0.3s;
   border-radius: 8;
@@ -97,17 +94,20 @@ MainShopItem {
 
 .main-shop-item-title {
   width: 100%;
-  height: 16;
-  top: 36;
+  height: 10;
+  top: 35;
   left: 50%;
   alignment-x: center;
   font-size: .8;
+  max-lines: 1;
+  overflow-strategy: clip;
+  clipping-text-tooltip: true;
 }
 
 .main-shop-item-lore-container {
   width: 100%;
   height: fit-content;
-  top: 54;
+  top: 47;
   left: 50%;
   alignment-x: center;
 }
@@ -115,6 +115,16 @@ MainShopItem {
 .main-shop-item-lore-line {
   font-size: .6;
   margin-top: 1;
+  max-lines: 1;
+  overflow-strategy: clip;
+}
+
+.main-shop-item-type {
+  width: 100%;
+  font-size: .6;
+  margin-top: 1;
+  max-lines: 2;
+  scale-to-fit: true;
 }
 
 .main-shop-item-price-container {
@@ -137,6 +147,7 @@ MainShopItem {
 .main-shop-horizontal-group {
   height: fit-content;
   width: 100%;
+  space-between-entries: 8;
 }
 
 Scrollbar {
@@ -154,6 +165,7 @@ MainShopItem:hover {
 CartShop {
   height: 100%;
   width: 25%;
+  min-width: 100;
   right: 0;
   top: 0;
   background-color: #101823;
@@ -193,6 +205,7 @@ CartBottomButtons {
 }
 
 .cart-bottom-button {
+  renderer: "Background";
   background-color: #202f46;
   text-color: #f2f1e9;
   border-radius: 4;
@@ -202,7 +215,19 @@ CartBottomButtons {
 }
 
 .cart-bottom-button:hover {
-  background-color: #2f476a;
+  background-color: #3f5e8d;
+}
+
+.cart-bottom-button .button-icon {
+  width: 8;
+  height: 8;
+}
+
+.cart-bottom-button Component {
+  width: calc(100% - 14);
+  max-lines: 1;
+  scale-to-fit: true;
+  font-size: .8;
 }
 
 CartItemList {
@@ -252,13 +277,24 @@ CartItemTop {
 }
 
 .cart-count-selection-textfield {
+  renderer: "Background";
   width: 100%;
   height: 100%;
   top: 0;
   left: 0;
-  text-color: #f2f1e9;
   background-color: #3f5e8d;
   border-radius: 4;
+}
+
+.cart-count-selection-textfield:focus {
+  background-color: #4a6da3;
+}
+
+.cart-count-input-text {
+  left: 4;
+  top: 50%;
+  alignment-y: center;
+  text-color: #f2f1e9;
 }
 
 CartCountSelectionArrows {
@@ -267,14 +303,14 @@ CartCountSelectionArrows {
   background-color: #3f5e8d;
   text-color: #f2f1e9;
   border-radius: 4;
-  right: -2;
+  right: 2;
   top: 50%;
   alignment-y: center;
 }
 
 .cart-count-selection-arrow {
   width: 100%;
-  height: 50%;
+  height: calc(50% - 1);
   left: 50%;
   top: 50%;
   alignment-x: center;
@@ -289,6 +325,10 @@ CartCountSelectionArrows {
 }
 
 .cart-item-description {
+  max-width: 100%;
+  max-lines: 1;
+  overflow-strategy: clip;
+  clipping-text-tooltip: true;
   font-size: .7;
   left: 50%;
   alignment-x: center;
@@ -304,17 +344,23 @@ CartCountSelectionArrows {
 }
 
 .cart-item-top-delete-button {
+  renderer: "Background";
   width: 16;
   height: 16;
-  background-color: #ff4c4c;
+  background-color: rgba(255, 76, 76, 45);
   text-color: #f2f1e9;
   border-radius: 4;
   font-size: .7;
   transition: background-color 0.15s;
 }
 
+.cart-item-top-delete-button .button-icon {
+  width: 10;
+  height: 10;
+}
+
 .cart-item-top-delete-button:hover {
-  background-color: #e63e3e;
+  background-color: rgba(255, 76, 76, 90);
 }
 
 .cart-top-bar {
@@ -329,26 +375,38 @@ CartCountSelectionArrows {
 }
 
 .cart-top-bar-title {
+  width: calc(55% - 8);
+  max-lines: 1;
+  scale-to-fit: true;
   font-size: .9;
   text-color: #3895ff;
 }
 
 .cart-top-bar-item-count {
+  width: calc(45% - 14);
+  max-lines: 1;
+  scale-to-fit: true;
   font-size: .7;
 }
 
 .cart-top-bar-clear-cart-button {
+  renderer: "Background";
   width: 12;
   height: 12;
-  background-color: #ff4c4c;
+  background-color: rgba(255, 76, 76, 45);
   text-color: #f2f1e9;
   border-radius: 4;
   font-size: .7;
   transition: background-color 0.15s;
 }
 
+.cart-top-bar-clear-cart-button .button-icon {
+  width: 8;
+  height: 8;
+}
+
 .cart-top-bar-clear-cart-button:hover {
-  background-color: #e63e3e;
+  background-color: rgba(255, 76, 76, 90);
 }
 
 .not-enough-money {

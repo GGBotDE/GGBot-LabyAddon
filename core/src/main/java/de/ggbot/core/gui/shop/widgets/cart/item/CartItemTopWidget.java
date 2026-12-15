@@ -20,28 +20,27 @@ public class CartItemTopWidget extends HorizontalListWidget {
   private final IconWidget itemIcon;
 
   public final CartCountSelectionWidget countSelectionWidget;
-  public final ButtonWidget deleteButton;
   public final String itemName;
 
   public CartItemTopWidget(ItemIcon itemIcon, String itemName, String itemId) {
     super();
     this.itemIcon = new ItemIconWidget(itemIcon).addId("cart-item-icon");
     this.countSelectionWidget = new CartCountSelectionWidget();
-    this.deleteButton = new ButtonWidget();
-    this.deleteButton.icon().set(Icon.texture(
-        ResourceLocation.create("ggbot", "themes/vanilla/textures/icons/trash-x.png")));
-    this.deleteButton.addId("cart-item-top-delete-button");
-
-    this.deleteButton.setPressable(() -> {
-      for (Runnable listener : deleteButtonClickListeners)
-        listener.run();
-    });
     this.itemName = itemName;
   }
 
   @Override
   public void initialize(Parent parent) {
     super.initialize(parent);
+
+    ButtonWidget deleteButton = new ButtonWidget();
+    deleteButton.icon().set(Icon.texture(
+        ResourceLocation.create("ggbot", "themes/vanilla/textures/icons/trash-x.png")));
+    deleteButton.addId("cart-item-top-delete-button");
+    deleteButton.setPressable(() -> {
+      for (Runnable listener : deleteButtonClickListeners)
+        listener.run();
+    });
 
     this.addEntry(itemIcon);
     this.addEntry(countSelectionWidget);
