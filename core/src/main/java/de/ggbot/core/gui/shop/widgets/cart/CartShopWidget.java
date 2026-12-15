@@ -30,8 +30,17 @@ public class CartShopWidget extends DivWidget {
     super();
     this.activity = activity;
     this.cartTopBar = new CartTopBarWidget();
-    this.cartItemListWidget = new CartItemListWidget();
+    this.cartItemListWidget = new CartItemListWidget(this::getCartItemWidgets);
     this.cartBottomWidget = new CartBottomWidget(this::getCartItems);
+    this.cartTopBar.onClearCartButtonClick(this::clearCart);
+  }
+
+  private List<CartItemWidget> getCartItemWidgets() {
+    List<CartItemWidget> widgets = new ArrayList<>();
+    for (CartItemEntry entry : cartItems) {
+      widgets.add(entry.widget);
+    }
+    return widgets;
   }
 
   public void addCartItem(CustomSellItem item) {
@@ -132,8 +141,6 @@ public class CartShopWidget extends DivWidget {
     this.addChild(cartTopBar);
     this.addChild(new ScrollWidget(cartItemListWidget, new ListSession<>()).addId("cart-items-scroll"));
     this.addChild(cartBottomWidget);
-
-    this.cartTopBar.onClearCartButtonClick(this::clearCart);
   }
 
   public class CartItemEntry {

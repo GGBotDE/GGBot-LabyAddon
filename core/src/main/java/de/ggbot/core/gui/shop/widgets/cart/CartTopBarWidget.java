@@ -17,23 +17,23 @@ public class CartTopBarWidget extends HorizontalListWidget {
 
   public final ComponentWidget titleWidget;
   public final ComponentWidget itemCountWidget;
-  public final ButtonWidget clearCartButton;
   private final List<Runnable> clearCartButtonClickListeners = new ArrayList<>();
 
   public CartTopBarWidget() {
     super();
     titleWidget = ComponentWidget.i18n("ggbot.gui.shop.cart").addId("cart-top-bar-title");
     itemCountWidget = ComponentWidget.i18n("ggbot.gui.shop.itemCount", 0).addId("cart-top-bar-item-count");
-    clearCartButton = new ButtonWidget();
-    clearCartButton.icon().set(Icon.texture(
-        ResourceLocation.create("ggbot", "themes/vanilla/textures/icons/trash-x.png")));
-    clearCartButton.addId("cart-top-bar-clear-cart-button");
     this.addId("cart-top-bar");
   }
 
   @Override
   public void initialize(Parent parent) {
     super.initialize(parent);
+
+    ButtonWidget clearCartButton = new ButtonWidget();
+    clearCartButton.icon().set(Icon.texture(
+        ResourceLocation.create("ggbot", "themes/vanilla/textures/icons/trash-x.png")));
+    clearCartButton.addId("cart-top-bar-clear-cart-button");
 
     this.addEntry(titleWidget);
     this.addEntry(itemCountWidget);

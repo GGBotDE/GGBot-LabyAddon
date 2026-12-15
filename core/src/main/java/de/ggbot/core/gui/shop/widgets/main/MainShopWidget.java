@@ -20,6 +20,7 @@ public class MainShopWidget extends DivWidget {
     super();
     this.navWidget = new MainShopNavWidget(activity);
     this.itemsWidget = new MainShopItemsWidget(activity);
+    this.navWidget.onTyped(itemsWidget::refreshItems);
   }
 
   @Override

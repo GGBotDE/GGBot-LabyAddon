@@ -37,11 +37,6 @@ public class ShopHintRenderer {
 
   private static final long RECOMPUTE_INTERVAL_MS = 500L;
   private static final long FETCH_INTERVAL_MS = 15_000L;
-
-  /**
-   * Specifies the interval for fetching bot tags when the shop is not active.
-   */
-  private static final long TAG_FETCH_INTERVAL_MS = 300_000L;
   private static final String FEATURE = "de.ggbot.addon.shop";
 
   private final GGBot addon;
@@ -105,17 +100,15 @@ public class ShopHintRenderer {
     // Prefer POST; if a version never emits POST, draw on PRE instead.
     if (!(event.phase() == Phase.POST || (!sawPost && event.phase() == Phase.PRE))) return;
     if (event.isGuiHidden()) return;
-    boolean shopEnabled = addon.configuration().shopSub.shopEnabled.get();
+    if (!addon.configuration().shopSub.shopEnabled.get()) return;
 
     long now = System.currentTimeMillis();
     // The backend can pace this repeating fetch via the feature's interval config.
-    long fetchIntervalMs = addon.getVersioningHandler()
-        .clampIntervalMs(FEATURE, shopEnabled ? FETCH_INTERVAL_MS : TAG_FETCH_INTERVAL_MS);
+    long fetchIntervalMs = addon.getVersioningHandler().clampIntervalMs(FEATURE, FETCH_INTERVAL_MS);
     if (!fetching && now - lastFetchMs >= fetchIntervalMs) {
       lastFetchMs = now;
       fetchServerBots();
     }
-    if (!shopEnabled) return;
     if (now - lastComputeMs >= RECOMPUTE_INTERVAL_MS) {
       lastComputeMs = now;
       Component hint = computeHint();

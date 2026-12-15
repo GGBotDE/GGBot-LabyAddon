@@ -1,5 +1,6 @@
 package de.ggbot.core.api.versioning.matrix;
 
+import com.google.gson.annotations.JsonAdapter;
 import de.ggbot.core.api.versioning.response.IntervalConfig;
 import java.util.List;
 
@@ -22,6 +23,7 @@ public class MatrixFeature {
   private String key;
 
   /** The state used when no rule matches. */
+  @JsonAdapter(LenientBooleanAdapter.class)
   private boolean enabledDefault;
 
   /** Optional default compat routing for this feature. */
